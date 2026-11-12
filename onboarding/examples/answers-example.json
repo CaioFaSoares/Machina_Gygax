@@ -1,0 +1,18 @@
+{
+  "name": "Beacon",
+  "result": "a support agent can create a ticket, list the queue and see that the service is healthy",
+  "type": "web",
+  "stack": "Python 3.10+ standard library; in-memory store; no deploy",
+  "exists": "prototype",
+  "approver": "owner",
+  "risk": "quality",
+  "rigor": "standard",
+  "tool": "omp",
+  "first_delivery": "GET /health, POST /tickets, GET /tickets with validation and a smoke script",
+  "status_home": "tree",
+  "verification": "python3 -m unittest discover -s app/tests -v && python3 app/scripts/smoke.py",
+  "deadline": "one week; review after the first slice",
+  "privacy": "external",
+  "team": "one full-stack person, with a read-only reviewer",
+  "out_of_scope": "authentication, attachments, notifications, a database, a UI"
+}

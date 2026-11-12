@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tool tests
+        run: python3 -m unittest discover -s tools/tests -v
+
+      - name: Onboarding tests
+        run: python3 onboarding/test_kit.py
+
+      - name: Link check
+        run: python3 scripts/check_links.py
+
+      - name: Validate the example trees
+        run: |
+          for example in beacon quarry pocket relay; do
+            python3 tools/icm_status.py --root "examples/${example}" validate
+          done
+
+      - name: Beacon
+        run: |
+          python3 -m unittest discover -s examples/beacon/app/tests -v
+          python3 examples/beacon/app/scripts/smoke.py
+
+      - name: Quarry
+        run: python3 -m unittest discover -s examples/quarry/tests -v
+
+      - name: Pocket
+        run: python3 -m unittest discover -s examples/pocket/tests -v
+
+      - name: Relay
+        run: python3 -m unittest discover -s examples/relay/tests -v
+
+      - name: Deterministic gates
+        run: |
+          for example in beacon quarry relay; do
+            for step in 01 02 03 04 05 06 07; do
+              python3 tools/icm_gate.py --root "examples/${example}" --step "${step}"
+            done
+          done
+          for step in 01 03 05 07; do
+            python3 tools/icm_gate.py --root examples/pocket --step "${step}"
+          done
