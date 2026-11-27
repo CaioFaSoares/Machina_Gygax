@@ -100,6 +100,7 @@ difference between this method and a pile of documents is that the example runs.
 | [`research/`](research/README.md) | comparative notes on harness design, durable agents, spec-driven development and skill libraries | you want the outside view |
 | [`skills/`](skills/README.md) | four original agent skills for conduct, review, session forensics and dispatch | you are wiring the harness |
 | [`learning/`](learning/README.md) | the guided path used by `tools/omp_learn.py` | you are learning by doing |
+| [`development/`](development/README.md) | generic deploy kits, such as an HTTPS gateway for Coolify services | you are deploying |
 | [`AGENTS.md`](AGENTS.md) | the repository's own agent contract: permissions, evidence, commands | you are an agent editing this repo |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | conventions, directory ownership, the publication checklist | you are contributing |
 

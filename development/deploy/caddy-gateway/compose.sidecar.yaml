@@ -1,0 +1,32 @@
+# Fragment: paste the `gateway` service and the volumes into an app's compose file.
+# Local check:
+#   GW_DOMAIN=example.duckdns.org GW_PORT=12027 GW_UPSTREAM=host.docker.internal:8080 \
+#   DUCKDNS_TOKEN=dummy docker compose -f compose.sidecar.yaml config
+services:
+  gateway:
+    build: .
+    restart: unless-stopped
+    environment:
+      GW_DOMAIN: ${GW_DOMAIN:?set GW_DOMAIN}
+      GW_PORT: ${GW_PORT:?set GW_PORT}
+      GW_UPSTREAM: ${GW_UPSTREAM:?set GW_UPSTREAM}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?set DUCKDNS_TOKEN}
+    ports:
+      - "${GW_BIND:-0.0.0.0}:${GW_PORT}:${GW_PORT}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    # networks:
+    #   - coolify
+
+volumes:
+  caddy-data:
+  caddy-config:
+
+# networks:
+#   coolify:
+#     external: true

@@ -1,0 +1,11 @@
+# One block per service name. One certificate per name; no wildcard.
+service.{$GW_DOMAIN}:{$GW_PORT} {
+	tls {
+		dns duckdns {$DUCKDNS_TOKEN}
+	}
+	# Service published on a host port.
+	reverse_proxy host.docker.internal:3000
+
+	# Variant: service reachable only on the coolify network (gateway must join it).
+	# reverse_proxy http://<container>:<port>
+}

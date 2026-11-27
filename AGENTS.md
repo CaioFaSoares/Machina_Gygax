@@ -18,6 +18,7 @@ judge, the agent roster, and the omp harness patterns that make it run.
 - The comparative notes: `research/`.
 - The original skills: `skills/`.
 - The guided path: `learning/`.
+- The deploy kits: `development/deploy/`.
 
 ## What an agent may do
 - Read the repository and propose edits.

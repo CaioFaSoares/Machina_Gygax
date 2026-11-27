@@ -58,6 +58,7 @@ ran". A document that only lists invariants hides the failure modes.
 | `research/` | comparative notes about other systems, each with a tension |
 | `skills/` | original agent skills for this method, not a scraped library |
 | `learning/` | the guided path and exercises used by `tools/omp_learn.py` |
+| `development/` | generic, reusable development kits, such as `deploy/` |
 
 Every directory has a `README.md` that routes; it does not store the content.
 

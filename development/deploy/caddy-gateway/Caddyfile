@@ -1,0 +1,12 @@
+{
+	auto_https disable_redirects
+}
+
+{$GW_DOMAIN}:{$GW_PORT} {
+	tls {
+		dns duckdns {$DUCKDNS_TOKEN}
+	}
+	reverse_proxy {$GW_UPSTREAM}
+}
+
+import /etc/caddy/sites/*.caddy

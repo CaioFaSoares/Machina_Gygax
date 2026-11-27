@@ -1,6 +1,6 @@
-# skills — four original capabilities for this method
+# skills — original capabilities for this method
 
-These are not a scraped library. They are four small skills written for the work this repository documents.
+These are not a scraped library. They are small skills written for the work this repository documents.
 Each one is a directory with a `SKILL.md` at the root; the frontmatter says when to use it, and the body says
 what to do and what not to do.
 
@@ -10,6 +10,7 @@ what to do and what not to do.
 | [`evidence-review/`](evidence-review/SKILL.md) | you are reviewing an artifact against criteria and need a verdict with evidence |
 | [`omp-session-forensics/`](omp-session-forensics/SKILL.md) | you need to reconstruct what happened in a harness session, including tools, cost and failures |
 | [`dispatch-brief/`](dispatch-brief/SKILL.md) | you are dispatching a subagent and need a brief that cannot be misread |
+| [`coolify-https-gateway`](../development/deploy/caddy-gateway/SKILL.md) | a Coolify service must be reached over HTTPS but only a range of ports is open |
 
 ## Rules for adding a skill
 
